@@ -153,26 +153,3 @@
   updateParallax();
 })();
 
-// Dreamy parallax
-const panels = document.querySelectorAll(".panel");
-
-window.addEventListener("scroll", () => {
-  panels.forEach(panel => {
-    const bg = panel.querySelector(".parallax-bg");
-    if (!bg) return;
-
-    const rect = panel.getBoundingClientRect();
-    const offset = rect.top * 0.15;
-
-    bg.style.transform = `translateY(${offset}px)`;
-  });
-});
-const music = document.getElementById("bgMusic");
-let musicStarted = false;
-
-window.addEventListener("scroll", () => {
-  if (!musicStarted) {
-    music.play().catch(() => {});
-    musicStarted = true;
-  }
-}, { once: true });
