@@ -144,3 +144,12 @@ window.addEventListener("scroll", () => {
     bg.style.transform = `translateY(${offset}px)`;
   });
 });
+const music = document.getElementById("bgMusic");
+let musicStarted = false;
+
+window.addEventListener("scroll", () => {
+  if (!musicStarted) {
+    music.play().catch(() => {});
+    musicStarted = true;
+  }
+}, { once: true });
