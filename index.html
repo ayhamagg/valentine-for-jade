@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Jade — Valentine 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating characters (click to giggle) -->
+  <div class="floating-characters" aria-hidden="true">
+    <button type="button" class="character char-1" data-giggle>💕</button>
+    <button type="button" class="character char-2" data-giggle>🌸</button>
+    <button type="button" class="character char-3" data-giggle>💖</button>
+    <button type="button" class="character char-4" data-giggle>🦋</button>
+    <button type="button" class="character char-5" data-giggle>✨</button>
+    <button type="button" class="character char-6" data-giggle>💝</button>
+    <button type="button" class="character char-7" data-giggle>🌷</button>
+    <button type="button" class="character char-8" data-giggle>💗</button>
+  </div>
+
+  <!-- Music: no visible button; starts on first interaction (scroll, click, or tap) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="audio/playlist.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main>
+    <!-- Section 1: Hero — full-screen photo 1 -->
+    <section class="panel hero scroll-section" data-panel="hero" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo1.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo1.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h1 class="hero-title scroll-in">For <span class="name">Jade</span></h1>
+        <p class="hero-sub scroll-in">Scroll down for a little surprise 💕</p>
+        <div class="scroll-hint scroll-in">↓</div>
+      </div>
+    </section>
+
+    <!-- Section 2: Letter — full-screen photo 2 -->
+    <section class="panel letter-panel scroll-section" data-panel="letter" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo2.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo2.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">A little letter</h2>
+        <div class="letter-box scroll-in">
+          <p class="letter-text">
+            My love, every day with you feels like an adventure, You make me laugh, you make me feel at home, and you improve me to be a little better everyday. This page is just a small way to say how much I love you and how lucky i am that you're in my life. Happy Valentines habibti Jade. - with big big big love Ayham 💕
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Reveal — full-screen photo 3, playful -->
+    <section class="panel reveal-panel scroll-section" data-panel="reveal" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo3.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo3.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">Click the hearts to reveal a secret</h2>
+        <div class="reveal-grid scroll-in">
+          <button type="button" class="reveal-card" data-reveal>💕</button>
+          <button type="button" class="reveal-card" data-reveal>💖</button>
+          <button type="button" class="reveal-card" data-reveal>💗</button>
+          <button type="button" class="reveal-card" data-reveal>💝</button>
+        </div>
+        <div class="reveal-messages" aria-live="polite">
+          <p class="reveal-msg" data-msg="0">You're my favourite french person.</p>
+          <p class="reveal-msg" data-msg="1">I love your smile and your eyes mon miel</p>
+          <p class="reveal-msg" data-msg="2">I think about you every day</p>
+          <p class="reveal-msg" data-msg="3">please don't leave me j'ai peur</p>
+          <p class="reveal-msg" data-msg="4">I love you so much habibti</p>
+          <p class="reveal-msg" data-msg="5">let's have the next Kylian Mbappe</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Quiz (moved right after Reveal) -->
+    <section class="panel quiz-panel scroll-section" data-panel="quiz" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo5.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo5.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">I Dare you to get them right</h2>
+        <div class="quiz-box scroll-in">
+          <p class="quiz-question" id="quizQuestion">Who does Ayham love the most?</p>
+          <div class="quiz-options" id="quizOptions">
+            <button type="button" class="quiz-opt" data-correct>Jade 💕</button>
+            <button type="button" class="quiz-opt">Croissant</button>
+            <button type="button" class="quiz-opt">Cristiano Ronaldo</button>
+            <button type="button" class="quiz-opt">Sleep</button>
+            <button type="button" class="quiz-opt">Life</button>
+          </div>
+          <p class="quiz-feedback" id="quizFeedback" hidden></p>
+        </div>
+        
+        <div class="quiz-box scroll-in">
+          <p class="quiz-question">What's the best thing about Jade?</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" data-correct>Everything 💖</button>
+            <button type="button" class="quiz-opt">Her hair</button>
+            <button type="button" class="quiz-opt">She shares snacks</button>
+            <button type="button" class="quiz-opt">She yells at me</button>
+            <button type="button" class="quiz-opt">She's Cute</button>
+          </div>
+          <p class="quiz-feedback" id="quizFeedback2" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Full-screen video 1 -->
+    <section class="panel video-panel scroll-section" data-panel="video" data-bg="video">
+      <div class="panel-bg">
+        <video class="bg-video" autoplay muted loop playsinline>
+          <source src="video/for-jade.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">My Favorite Entertainor</h2>
+      </div>
+    </section>
+
+    <!-- Section 5: Full-screen photo 4 -->
+    <section class="panel gallery-panel scroll-section" data-panel="gallery" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo4.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo4.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">The Kindest Person</h2>
+      </div>
+    </section>
+
+    <!-- Section 7: Full-screen video 2 — name your file: for-jade-2.mp4 -->
+    <section class="panel video-panel video-panel-2 scroll-section" data-panel="video2" data-bg="video">
+      <div class="panel-bg">
+        <video class="bg-video" autoplay muted loop playsinline>
+          <source src="video/for-jade-2.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">Would do anything for you</h2>
+      </div>
+    </section>
+
+    <!-- Section 8: End — full-screen photo 6, final message -->
+    <section class="panel end-panel scroll-section" data-panel="end" data-bg="image">
+      <div class="panel-bg" style="background-image: url('images/photo6.jpg.jpeg');">
+        <div class="parallax-bg" style="background-image: url('images/photo6.jpg.jpeg');"></div>
+      </div>
+      <div class="panel-inner">
+        <h2 class="scroll-in">Happy Valentine's Day</h2>
+        <p class="end-text scroll-in">I love you Habibti 💕</p>
+        <p class="end-sign scroll-in">— Ayham</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+/* --- Variables: Pink & Jade --- */
+:root {
+  --pink-light: #ffd6e0;
+  --pink: #f4a6b8;
+  --pink-deep: #e87a94;
+  --red-soft: #e8a0a8;
+  --red-light: #f5c6ce;
+  --jade: #5a9b7e;
+  --jade-light: #7eb89a;
+  --white: #fffbfc;
+  --bg-pink: #ffe4ec;
+  --bg-red-pink: #f8d4dc;
+  --font-sans: 'Quicksand', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, var(--bg-pink) 0%, var(--bg-red-pink) 50%, var(--pink-light) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================= */
+/* FLOATING CHARACTERS */
+/* ============================= */
+
+.floating-characters {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floating-characters .character {
+  pointer-events: auto;
+  position: absolute;
+  border: none;
+  background: none;
+  font-size: clamp(1.5rem,3vw,2.5rem);
+  cursor: pointer;
+  opacity: .85;
+}
+
+.char-1{top:12%;left:8%}
+.char-2{top:25%;right:12%}
+.char-3{top:45%;left:5%}
+.char-4{top:60%;right:8%}
+.char-5{top:75%;left:15%}
+.char-6{top:18%;right:25%}
+.char-7{top:55%;left:20%}
+.char-8{top:35%;right:18%}
+
+/* ============================= */
+/* PANEL CORE */
+/* ============================= */
+
+.panel {
+  height: 100vh;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* BACKGROUND LAYER */
+.panel-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* IMAGE PANELS: background-image is set inline in HTML; here we only set size/position */
+/* All image panels (photo2, photo3, etc.): same cropping and borders */
+.panel[data-bg="image"] .panel-bg {
+  background-color: var(--bg-red-pink);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.panel[data-bg="image"] .parallax-bg {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: translateY(0);
+}
+
+/* VIDEO BACKGROUND */
+.panel[data-bg="video"] .panel-bg {
+  background: var(--bg-red-pink);
+}
+
+/* contain = show full video (portrait-friendly); letterboxing uses panel background */
+.bg-video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* CONTENT LAYER */
+.panel-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+
+/* ============================= */
+/* SCROLL ANIMATION */
+/* ============================= */
+
+.scroll-in {
+  opacity:0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.scroll-section.in-view .scroll-in {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ============================= */
+/* TYPOGRAPHY */
+/* ============================= */
+
+.panel h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem,4vw,2.6rem);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem,8vw,5rem);
+}
+
+.hero .name {
+  color: var(--jade-light);
+}
+
+.hero-sub {
+  margin-top:.5rem;
+  margin-bottom:2rem;
+  font-size:1.2rem;
+}
+
+.scroll-hint {
+  font-size:2rem;
+}
+
+/* ============================= */
+/* LETTER + QUIZ GLASS STYLE */
+/* ============================= */
+
+.letter-box,
+.quiz-box {
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+  padding:2rem;
+  border-radius:12px;
+}
+
+.quiz-box {
+  margin-bottom: 2rem;
+}
+.quiz-box:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ============================= */
+/* REVEAL */
+/* ============================= */
+
+.reveal-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1rem;
+  max-width:400px;
+  margin:0 auto 1.5rem;
+}
+
+.reveal-card {
+  aspect-ratio:1;
+  font-size:2.4rem;
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.2);
+  cursor:pointer;
+}
+
+.reveal-msg {
+  display: none;
+}
+.reveal-msg.visible {
+  display: block;
+}
+
+/* ============================= */
+/* QUIZ */
+/* ============================= */
+
+.quiz-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  justify-content:center;
+}
+
+.quiz-opt {
+  padding:.7rem 1.2rem;
+  border-radius:2rem;
+  border:2px solid rgba(255,255,255,.6);
+  background:rgba(255,255,255,.2);
+  color:white;
+}
+
+/* ============================= */
+/* END */
+/* ============================= */
+
+.end-text { font-size:1.5rem; margin-top:1rem; }
+
+.end-sign {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media (max-width:768px) {
+
+  .panel { padding:1.5rem 1rem; }
+
+  .panel[data-bg="image"] .parallax-bg {
+    top:-10%;
+    left:-10%;
+    width:120%;
+    height:120%;
+    background-position:center top;
+  }
+
+  .reveal-grid {
+    grid-template-columns:repeat(2,1fr);
+    max-width:280px;
+  }
+
+}
