@@ -35,6 +35,29 @@
   window.addEventListener('keydown', startMusic, { once: true });
   document.addEventListener('click', startMusic, { once: true });
 
+  // --- Music trigger button: toggle play/pause and update icon state ---
+  var musicBtn = document.getElementById('musicTrigger');
+  function setMusicButtonState(playing) {
+    if (musicBtn) {
+      musicBtn.classList.toggle('playing', playing);
+      musicBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+    }
+  }
+  if (audio && musicBtn) {
+    musicBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (audio.paused) {
+        startMusic();
+        setMusicButtonState(true);
+      } else {
+        audio.pause();
+        setMusicButtonState(false);
+      }
+    });
+    audio.addEventListener('play', function () { setMusicButtonState(true); });
+    audio.addEventListener('pause', function () { setMusicButtonState(false); });
+  }
+
   // --- Floating characters: giggle on click ---
   document.querySelectorAll('[data-giggle]').forEach(function (el) {
     el.addEventListener('click', function () {
